@@ -4,12 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="darkreader-lock">
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     /* This page is served at any URL depth, so point all relative links at the site root. */
     (function () {
       var p = location.hostname.slice(-10) === '.github.io' ? '/' + (location.pathname.split('/')[1] || '') + '/' : '/';
-      document.write('<base href="' + p + '"><link rel="stylesheet" href="' + p + 'assets/site.css"><script src="' + p + 'assets/tailwind-config.js"><\/script>');
+      document.write('<base href="' + p + '"><link rel="stylesheet" href="' + p + 'assets/site.css"><link rel="stylesheet" href="' + p + 'assets/tailwind.css">');
     })();
   </script>
   <title>Page not found – LiquidComputerz</title>

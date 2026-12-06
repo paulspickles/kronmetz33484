@@ -7,7 +7,7 @@
 
   var TOP = `<div class="bg-black text-center text-sm py-2.5 px-4">
     For faster assistance, call our help line:
-    <a href="tel:+15618663035" class="font-semibold text-gold underline underline-offset-2 hover:no-underline">561-866-3035</a>
+    <a href="tel:+15618663035" class="whitespace-nowrap font-semibold text-gold underline underline-offset-2 hover:no-underline">561-866-3035</a>
   </div>`;
   var HEADER = `<header class="relative border-b-2 border-rim">
     <div class="mx-auto max-w-6xl px-5 py-4 flex items-center justify-between gap-6">
@@ -19,18 +19,19 @@
         <ul class="mx-auto max-w-6xl px-5 py-3 md:p-0 flex flex-col md:flex-row md:items-center gap-1 md:gap-6 text-sm">
           <li><a class="block py-2 font-semibold hover:text-gold" href="{{root}}">Home</a></li>
           <li><a class="block py-2 font-semibold hover:text-gold" href="{{root}}tech-news-wpb/">Tech News WPB</a></li>
-          <li class="relative group">
-            <a class="block py-2 font-semibold hover:text-gold" href="{{root}}#services">Our Services</a>
-            <ul class="md:hidden md:group-hover:block md:group-focus-within:block md:absolute md:left-0 md:top-full md:min-w-52 md:bg-panel md:border-2 md:border-rim md:p-2 pl-4">
+          <li class="relative group dd">
+            <button type="button" class="dd-btn block py-2 font-semibold hover:text-gold text-left" aria-expanded="false" aria-haspopup="true">Our Services <svg class="inline-block h-3 w-3 ml-1 align-middle" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+            <ul class="dd-menu md:hidden md:group-hover:block md:group-focus-within:block md:absolute md:left-0 md:top-full md:min-w-52 md:bg-panel md:border-2 md:border-rim md:p-2 pl-4">
               <li><a class="block py-1.5 px-2 hover:text-gold" href="{{root}}websitedesign/">Website Design</a></li>
               <li><a class="block py-1.5 px-2 hover:text-gold" href="{{root}}data-recovery-company/">Data Recovery</a></li>
               <li><a class="block py-1.5 px-2 hover:text-gold" href="{{root}}digital-marketing-company/">Digital Marketing</a></li>
             </ul>
           </li>
           <li><a class="block py-2 hover:text-gold" href="{{root}}remote-computer-support/">Remote Computer Support</a></li>
-          <li class="relative group">
-            <a class="block py-2 hover:text-gold" href="{{root}}generalpolicy/">Our Policies</a>
-            <ul class="md:hidden md:group-hover:block md:group-focus-within:block md:absolute md:left-0 md:top-full md:min-w-52 md:bg-panel md:border-2 md:border-rim md:p-2 pl-4">
+          <li class="relative group dd">
+            <button type="button" class="dd-btn block py-2 hover:text-gold text-left" aria-expanded="false" aria-haspopup="true">Our Policies <svg class="inline-block h-3 w-3 ml-1 align-middle" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+            <ul class="dd-menu md:hidden md:group-hover:block md:group-focus-within:block md:absolute md:left-0 md:top-full md:min-w-52 md:bg-panel md:border-2 md:border-rim md:p-2 pl-4">
+              <li><a class="block py-1.5 px-2 hover:text-gold" href="{{root}}generalpolicy/">General Policy</a></li>
               <li><a class="block py-1.5 px-2 hover:text-gold" href="{{root}}privacypolicy/">Privacy Policy</a></li>
               <li><a class="block py-1.5 px-2 hover:text-gold" href="{{root}}termsandconditions/">Terms and Conditions</a></li>
             </ul>
@@ -88,7 +89,7 @@
   </footer>`;
 
   var h = document.getElementById('site-header');
-  if (h) h.outerHTML = fill(TOP + HEADER);
+  if (h) h.outerHTML = fill(HEADER.replace('<header class="relative border-b-2 border-rim">', '<header class="relative border-b-2 border-rim">' + TOP));
   var f = document.getElementById('site-footer');
   if (f) f.outerHTML = fill(FOOTER);
 
@@ -101,6 +102,30 @@
     });
   }
 
+
+  /* Dropdown buttons: open on click or keyboard (hover and focus already work through CSS). */
+  var dds = document.querySelectorAll('li.dd');
+  function closeDds(except) {
+    dds.forEach(function (li) {
+      if (li === except) return;
+      li.classList.remove('open');
+      var b = li.querySelector('.dd-btn'); if (b) b.setAttribute('aria-expanded', 'false');
+    });
+  }
+  dds.forEach(function (li) {
+    var b = li.querySelector('.dd-btn');
+    b.addEventListener('click', function () {
+      var open = !li.classList.contains('open');
+      closeDds(li);
+      li.classList.toggle('open', open);
+      b.setAttribute('aria-expanded', String(open));
+    });
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest || !e.target.closest('li.dd')) closeDds(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { var o = document.querySelector('li.dd.open .dd-btn'); closeDds(); if (o) o.focus(); }
+  });
+
   var logoLink = document.querySelector('.logo-link');
   if (logoLink) {
     ['mouseenter', 'focusin'].forEach(function (ev) { logoLink.addEventListener(ev, function () { logoLink.classList.remove('retract'); }); });
@@ -112,6 +137,7 @@
   if (year) year.textContent = new Date().getFullYear();
   /* Glowing dot trail: any element with the data-dot-trail attribute gets it. */
   document.querySelectorAll('[data-dot-trail]').forEach(function (host) {
+    if (window.matchMedia && !window.matchMedia('(hover: hover)').matches) return; /* phones and tablets have no hover, so skip the canvas */
     var cv = document.createElement('canvas');
     cv.className = 'dots-lit'; cv.setAttribute('aria-hidden', 'true');
     host.insertBefore(cv, host.firstChild);
@@ -162,6 +188,7 @@
       raf = alive ? requestAnimationFrame(frame) : 0;
     }
     host.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
       var r = host.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
       if (BLOCKS) {
         var x1 = px === null ? x : px, y1 = py === null ? y : py, steps = Math.max(1, Math.ceil(Math.hypot(x - x1, y - y1) / (STEP / 2)));

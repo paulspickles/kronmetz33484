@@ -20,3 +20,5 @@
     @media (prefers-reduced-motion: no-preference) and (hover: hover) and (min-width: 1024px) { .logo-link:hover::before, .logo-link:hover::after { animation: px-grow .45s steps(9) forwards, px-blink 1s steps(2) .5s infinite; } }
     @media (prefers-reduced-motion: reduce) and (hover: hover) and (min-width: 1024px) { .logo-link:hover::before, .logo-link:hover::after, .logo-link:focus-visible::before, .logo-link:focus-visible::after { animation: none; width: var(--px-w); } .logo-link.retract::before, .logo-link.retract::after { animation: none; } }
 .dots-lit { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+@media (min-width: 768px) { li.dd.open > ul.dd-menu { display: block; } }
+.dd-btn { cursor: pointer; background: none; border: 0; font: inherit; color: inherit; }
